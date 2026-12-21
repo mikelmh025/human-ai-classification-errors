@@ -1,0 +1,13 @@
+.cache/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.pt
+*.pth
+*.npy
+*.zip
+*.tar*
+runs/
+.env*
+.ruff_cache/
