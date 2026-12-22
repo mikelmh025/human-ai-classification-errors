@@ -74,6 +74,7 @@ def build(output, web=None):
             np.testing.assert_array_equal(check[f"{variant}_{key}"].to_pylist(), data.T)
     for src, dest in [
         ("dataset-card.md", "README.md"),
+        ("paired-votes.png", "paired-votes.png"),
         ("CIFAR-N-LICENSE.md", "CIFAR-N-LICENSE.md"),
     ]:
         shutil.copyfile(ROOT / "release" / src, output / dest)

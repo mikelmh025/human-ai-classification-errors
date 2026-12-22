@@ -1,13 +1,21 @@
 # Human and AI Perceptual Differences in Image Classification Errors
 
 **AAAI 2025** · Minghao Liu, Jiaheng Wei, Yang Liu, James Davis<br>
-[Interactive project](https://mikelmh025.github.io/Minghao-web-page/labs/human-ai-perception/) · [Models](https://huggingface.co/mikelmh025/human-ai-classification-errors) · [Paired votes](https://huggingface.co/datasets/mikelmh025/human-ai-classification-errors) · [Paper](https://doi.org/10.1609/aaai.v39i13.33568) · [Reproduction notes](REPRODUCTION.md) · [Accuracy](results/accuracy.csv) · [Teaming results](results/teaming.csv)
+[Paper](https://doi.org/10.1609/aaai.v39i13.33568) · [Interactive analysis](https://mikelmh025.github.io/Minghao-web-page/labs/human-ai-perception/) · [Paired votes](https://huggingface.co/datasets/mikelmh025/human-ai-classification-errors) · [65 checkpoints](https://huggingface.co/mikelmh025/human-ai-classification-errors)
 
-When two classifiers both get an image wrong, do they pick the same wrong answer? On 10,000 held-out CIFAR-10N images, two models agreed on **78.75%** of their joint errors. A model and a human agreed on **34.96%**. Each percentage pools pairs of predictions across images where both predictions were incorrect.
+## Agreement on joint errors
 
-![Three row-normalized matrices of joint mistakes. Agreement is highest between models.](results/errors.png)
+Across 10,000 held-out CIFAR-10N images, agreement on the wrong class was **37.22%** for human pairs, **78.75%** for model pairs and **34.96%** for model–human pairs. For each group, we count ordered pairs where both predictions were wrong in the first ResNet experiment (`rand1`). One image can contribute several pairs.
 
-This repository reconstructs the analysis from saved top-1 predictions and confidence scores. It includes 13 methods, three training annotation sets and two additional backbone variants. The main analysis runs on a CPU without training or downloading images.
+![Row-normalized errors by class. Model pairs have the strongest diagonal, followed by human pairs and mixed pairs.](results/errors.png)
+
+[Human pairs](results/hu_hu.csv) · [Model pairs](results/ml_ml.csv) · [Mixed pairs](results/hu_ml.csv) · [Pair selection and reproduction notes](REPRODUCTION.md)
+
+## Choose a starting point
+
+- **Inspect an image’s votes** in the [interactive viewer](https://mikelmh025.github.io/Minghao-web-page/labs/human-ai-perception/#sources). Human votes come from [CIFAR-N](https://github.com/UCSC-REAL/cifar-10-100n). Our study supplies model predictions and confidence scores.
+- **Analyze on CPU** with the saved predictions below. No retraining or image download is required. See [accuracy](results/accuracy.csv) and [teaming results](results/teaming.csv).
+- **Run inference** with the [recovered classifiers](https://huggingface.co/mikelmh025/human-ai-classification-errors). The study covers 13 methods across five variants, including three training annotation sets and two additional backbones.
 
 ## Reproduce the results
 

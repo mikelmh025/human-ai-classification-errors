@@ -20,15 +20,21 @@ configs:
 
 Each row pairs **three existing CIFAR-10N human votes** with **65 archived model predictions** for one image. This derived table contains 10,000 rows, 30,000 human votes and 650,000 model decisions. The same images and human answers are shared across five experiment variants. No images, worker identifiers, timing records or model weights are included.
 
+## One row in the viewer
+
+![Row 2798. Three human labels split evenly across dog, bird and cat. Seven of thirteen models predicted dog.](paired-votes.png)
+
+[Open row 2,798](https://mikelmh025.github.io/Minghao-web-page/labs/human-ai-perception/#sources) · CIFAR-10 training index **21,724** · reference class **cat**. The three CIFAR-10N annotations are dog, cat and bird. In the `rand1` subset of 13 models, seven predicted dog, five bird and one cat. This example excludes the supplied aggregate and the other four model variants.
+
 ## Who contributed what?
 
-| Component | Source and attribution | Processing |
-| --- | --- | --- |
-| Original image index, class IDs and reference label | [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html), Alex Krizhevsky, Vinod Nair and Geoffrey Hinton | Selected training-set indices, with reference labels read from the CIFAR-10N release |
-| Three human annotations and aggregate | [CIFAR-N](https://github.com/UCSC-REAL/cifar-10-100n/tree/49df7d8a69e355470c77c1c2f2424916325a394b), Jiaheng Wei, Zhaowei Zhu, Hao Cheng, Tongliang Liu, Gang Niu and Yang Liu, ICLR 2022 | Selected and reordered the upstream arrays, preserved the original labels and aggregate, converted to uint8 and joined by image index |
-| Model outputs, experimental split and comparisons | Minghao Liu, Jiaheng Wei, Yang Liu and James Davis, AAAI 2025 | Trained classifiers, saved top-1 decisions and confidence, aligned results and packaged the table |
+**Image indices and reference labels.** [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) by Alex Krizhevsky, Vinod Nair and Geoffrey Hinton defines the training indices, class IDs and reference labels. We selected training indices and read their reference labels from the CIFAR-10N release.
 
-The AAAI study reused the human annotations collected for CIFAR-N. It did not collect a new set of human votes for these rows. The [CIFAR-N license](CIFAR-N-LICENSE.md) is [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Retain attribution and the modification notice. The source data have their own terms. No additional license for model outputs is granted here.
+**Human annotations.** [CIFAR-N](https://github.com/UCSC-REAL/cifar-10-100n/tree/49df7d8a69e355470c77c1c2f2424916325a394b) by Jiaheng Wei, Zhaowei Zhu, Hao Cheng, Tongliang Liu, Gang Niu and Yang Liu (ICLR 2022) supplied the three votes and aggregate. We selected and reordered the upstream arrays, converted them to `uint8` and joined them by image index, preserving all four values.
+
+**Model predictions and split.** Minghao Liu, Jiaheng Wei, Yang Liu and James Davis (AAAI 2025) defined the experimental split, trained the classifiers, saved top-1 predictions and confidence scores, and paired the results with the existing annotations.
+
+The AAAI study collected no new human votes for these rows. The [CIFAR-N license](CIFAR-N-LICENSE.md) is [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Retain attribution and the modification notice. The source data have their own terms. No additional license for model outputs is granted here.
 
 ## Read a row
 
@@ -36,7 +42,7 @@ The AAAI study reused the human annotations collected for CIFAR-N. It did not co
 from datasets import load_dataset
 
 rows = load_dataset("mikelmh025/human-ai-classification-errors", split="test")
-row = rows[0]
+row = rows[2797]  # Viewer row 2,798 (one-based)
 print(row["cifar10_train_index"], row["reference_label"])
 print([row[f"human_{i}"] for i in (1, 2, 3)])
 print(row["rand1_votes"][1], row["rand1_confidence"][1])  # CE
