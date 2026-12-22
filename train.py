@@ -6,19 +6,12 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from torch import nn
 from torch.nn import functional as F
 from torch.utils.data import DataLoader, Subset
-from torchvision import datasets, models, transforms
+from torchvision import datasets, transforms
 
 from dataset import ROOT, labels, split
-
-
-def network():
-    model = models.resnet34(weights=None, num_classes=10)
-    model.conv1 = nn.Conv2d(3, 64, 3, padding=1, bias=False)
-    model.maxpool = nn.Identity()
-    return model
+from modeling import MEAN, STD, network
 
 
 def objective(logits, target, loss):
@@ -37,7 +30,7 @@ def loaders(annotation, batch, smoke):
     train, test = split()
     if smoke:
         train, test = train[:16], test[:16]
-    normalize = transforms.Normalize((0.4914, 0.4822, 0.4465), (0.2023, 0.1994, 0.2010))
+    normalize = transforms.Normalize(MEAN, STD)
     augment = [transforms.RandomCrop(32, padding=4), transforms.RandomHorizontalFlip()]
     loaders = []
     for training, indices in ((True, train), (False, test)):

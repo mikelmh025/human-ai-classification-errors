@@ -1,7 +1,7 @@
 # Human and AI Perceptual Differences in Image Classification Errors
 
 **AAAI 2025** · Minghao Liu, Jiaheng Wei, Yang Liu, James Davis<br>
-[Paper](https://doi.org/10.1609/aaai.v39i13.33568) · [Reproduction notes](REPRODUCTION.md) · [Accuracy](results/accuracy.csv) · [Teaming results](results/teaming.csv)
+[Interactive project](https://mikelmh025.github.io/Minghao-web-page/labs/human-ai-perception/) · [Models](https://huggingface.co/mikelmh025/human-ai-classification-errors) · [Paired votes](https://huggingface.co/datasets/mikelmh025/human-ai-classification-errors) · [Paper](https://doi.org/10.1609/aaai.v39i13.33568) · [Reproduction notes](REPRODUCTION.md) · [Accuracy](results/accuracy.csv) · [Teaming results](results/teaming.csv)
 
 When two classifiers both get an image wrong, do they pick the same wrong answer? On 10,000 held-out CIFAR-10N images, two models agreed on **78.75%** of their joint errors. A model and a human agreed on **34.96%**. Each percentage pools pairs of predictions across images where both predictions were incorrect.
 
@@ -50,9 +50,24 @@ These are recalculations on one shared split. [Reproduction notes](REPRODUCTION.
 
 Lines show the mean accuracy across eligible classifiers or classifier pairs. Shading spans their minimum and maximum. The right panel holds each evaluated model out of its own difficulty estimate.
 
+## Paired votes
+
+We pair our predictions with existing human answers from [CIFAR-N](https://openreview.net/forum?id=TBWA6PLJZQm) by Wei, Zhu, Cheng, Liu, Niu and Liu. [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) by Krizhevsky, Nair and Hinton supplies the image indices, class order and reference labels. Our study contributes the split, model predictions and analysis. The 30,000 individual human votes were collected for CIFAR-N. Its [CC BY-NC 4.0 terms](release/CIFAR-N-LICENSE.md) apply to the reused annotations.
+
+The [dataset card](release/dataset-card.md) documents all fields, source citations and modifications. Each of the 10,000 rows pairs the three human votes and supplied aggregate with 65 model predictions and confidence scores. The aggregate is derived from the votes. The package excludes images and worker metadata.
+
+```bash
+python -m pip install pyarrow
+python export_votes.py runs/paired --web runs/browser-data
+```
+
+The exporter checks every model class and score after reading the Parquet back. The optional browser files supply the [interactive page](https://github.com/mikelmh025/Minghao-web-page/tree/master/labs/human-ai-perception). Replace the contents of its `data/` directory with the generated files to refresh it.
+
 ## Training and scope
 
-[Train a reference ResNet-34](REPRODUCTION.md#reference-training) with CE and optionally fine-tune with GCE, PLS or NLS. The prediction files support analysis of all 13 methods. The training script covers four losses. The remaining training pipelines, checkpoints, annotation-time analysis, balanced-set experiments and significance tests are outside this release.
+The [65 recovered checkpoints](https://huggingface.co/mikelmh025/human-ai-classification-errors) reproduce 649,971 of the 650,000 archived top-1 decisions. The 29 changes involve 25 images. The analyses here use the original predictions and confidences.
+
+[Train a reference ResNet-34](REPRODUCTION.md#reference-training) with CE and optionally fine-tune with GCE, PLS or NLS. Use `python infer.py runs/ce/final.pt --variant rand1` to evaluate a local checkpoint. The [inference guide](REPRODUCTION.md#checkpoint-inference) covers the three architectures and comparisons with the archived predictions. The prediction files support analysis of all 13 methods. The training script covers four losses. The remaining training pipelines, annotation-time analysis, balanced-set experiments and significance tests are outside this release.
 
 ## Citation
 
